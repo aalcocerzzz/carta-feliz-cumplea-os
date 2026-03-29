@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños! 🐧✨</title>
+  <meta name="description" content="Una tarjeta de cumpleaños digital especial con temática Badtz-Maru." />
+
+  <!-- ===== GOOGLE FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- ===== GSAP (Core + ScrollTrigger + TextPlugin) ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+  <!-- ===== LOTTIE (para animación JSON del personaje) ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+  <!-- ===== CANVAS CONFETTI ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- ===== PARTICLES.JS ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <!-- ===== ESTILOS ===== -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================================================
+       CURSOR PERSONALIZADO
+  ==================================================== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ===================================================
+       CANVAS DE CONFETTI (overlay global)
+  ==================================================== -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ===================================================
+       AUDIO OPCIONAL
+       → Coloca /assets/music.mp3 para activar la música
+  ==================================================== -->
+  <!--
+  <audio id="bgMusic" loop>
+    <source src="/assets/music.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-btn" id="musicBtn" title="Música">🎵</button>
+  -->
+
+  <!-- ===================================================
+       SECCIÓN 1: HERO / BIENVENIDA
+  ==================================================== -->
+  <section class="hero" id="hero">
+
+    <!-- Fondo de partículas -->
+    <div id="particles-js"></div>
+
+    <!-- Contenido principal del hero -->
+    <div class="hero-content">
+
+      <!-- ── PERSONAJE BADTZ-MARU ──────────────────────────
+           OPCIÓN A (RECOMENDADA): Lottie JSON animation
+           → Coloca tu archivo en: /assets/badtzmaru-animation.json
+           → Tamaño exportado recomendado: 500×500 px
+           → Si no tienes el JSON, activa la OPCIÓN B abajo
+      ──────────────────────────────────────────────────── -->
+      <div class="character-wrapper" id="characterWrapper">
+        <!-- Lottie container -->
+        <!-- Coloca aquí el personaje principal Badtz-Maru (animación Lottie) -->
+        <!-- Ruta: /assets/badtzmaru-animation.json -->
+        <div id="lottieCharacter" class="lottie-container"></div>
+
+        <!-- OPCIÓN B: imagen PNG (descomenta si no usas Lottie)
+        ============================================================
+        Coloca aquí la imagen PNG transparente del personaje Badtz-Maru
+        Ruta: /assets/badtzmaru.png
+        Tamaño recomendado: 500x500 PNG transparente
+        ============================================================
+        <img
+          id="characterImg"
+          src="/assets/badtzmaru.png"
+          alt="Badtz-Maru"
+          class="character-img"
+        />
+        -->
+
+        <!-- Fallback SVG inline si no hay asset (personaje minimalista) -->
+        <div id="characterFallback" class="character-fallback">
+          <!-- Pingüino punk estilo Badtz-Maru dibujado en SVG -->
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" class="penguin-svg">
+            <!-- Cuerpo -->
+            <ellipse cx="100" cy="140" rx="55" ry="65" fill="#1a1a1a"/>
+            <!-- Panza blanca -->
+            <ellipse cx="100" cy="150" rx="32" ry="45" fill="#f0f0f0"/>
+            <!-- Cabeza -->
+            <circle cx="100" cy="75" r="48" fill="#1a1a1a"/>
+            <!-- Cara blanca -->
+            <ellipse cx="100" cy="82" rx="30" ry="28" fill="#f0f0f0"/>
+            <!-- Ojo izquierdo (grande, expresivo) -->
+            <ellipse cx="86" cy="76" rx="12" ry="14" fill="#fff"/>
+            <circle cx="86" cy="76" r="8" fill="#111"/>
+            <circle cx="90" cy="72" r="3" fill="#fff"/>
+            <!-- Ojo derecho -->
+            <ellipse cx="114" cy="76" rx="12" ry="14" fill="#fff"/>
+            <circle cx="114" cy="76" r="8" fill="#111"/>
+            <circle cx="118" cy="72" r="3" fill="#fff"/>
+            <!-- Ceño fruncido (travieso) -->
+            <path d="M74 62 Q86 55 98 62" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M102 62 Q114 55 126 62" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Pico (naranja/amarillo) -->
+            <polygon points="100,90 90,100 110,100" fill="#FFD600"/>
+            <!-- Mejillas rosadas -->
+            <circle cx="76" cy="88" r="7" fill="#ff6b8a" opacity="0.5"/>
+            <circle cx="124" cy="88" r="7" fill="#ff6b8a" opacity="0.5"/>
+            <!-- Aletas -->
+            <ellipse cx="47" cy="145" rx="18" ry="30" fill="#111" transform="rotate(-15 47 145)"/>
+            <ellipse cx="153" cy="145" rx="18" ry="30" fill="#111" transform="rotate(15 153 145)"/>
+            <!-- Pies -->
+            <ellipse cx="82" cy="202" rx="20" ry="10" fill="#FFD600"/>
+            <ellipse cx="118" cy="202" rx="20" ry="10" fill="#FFD600"/>
+            <!-- Cresta punk -->
+            <path d="M78 30 Q85 0 100 20 Q115 0 122 30" fill="#1a1a1a"/>
+            <path d="M85 25 Q90 5 100 18 Q110 5 115 25" fill="#FF003C"/>
+            <!-- Estrella en la panza -->
+            <text x="92" y="158" font-size="18" fill="#FFD600">★</text>
+          </svg>
+          <!-- Sombra del personaje -->
+          <div class="character-shadow"></div>
+        </div>
+      </div>
+
+      <!-- Textos del hero -->
+      <div class="hero-text">
+        <p class="hero-subtitle" id="heroSubtitle">✨ Para alguien muy especial ✨</p>
+        <h1 class="hero-title" id="heroTitle">¡Feliz<br/><span class="accent">Cumpleaños!</span></h1>
+        <p class="hero-desc" id="heroDesc">
+          Hoy es tu día 🐧💫 y mereces todo lo mejor del mundo.
+        </p>
+        <!-- Botón principal -->
+        <button class="btn-open" id="btnOpen">
+          <span class="btn-icon">💌</span>
+          <span class="btn-text">Abrir tarjeta</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Elementos flotantes decorativos del hero -->
+    <div class="floating-elements" aria-hidden="true">
+      <span class="float-el star" style="top:10%;left:5%">⭐</span>
+      <span class="float-el star" style="top:20%;right:8%">✨</span>
+      <span class="float-el star" style="top:70%;left:3%">💫</span>
+      <span class="float-el star" style="top:80%;right:5%">⭐</span>
+      <span class="float-el" style="top:15%;left:15%">🎂</span>
+      <span class="float-el" style="top:75%;right:12%">🎉</span>
+      <span class="float-el" style="top:40%;left:2%">🎈</span>
+      <span class="float-el" style="top:50%;right:3%">🎀</span>
+    </div>
+
+    <!-- Flecha de scroll -->
+    <div class="scroll-hint" id="scrollHint">
+      <span>desliza</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       OVERLAY: ANIMACIÓN DE SOBRE ABRIÉNDOSE
+  ==================================================== -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope" id="envelope">
+      <!-- Flap del sobre -->
+      <div class="envelope-flap" id="envelopeFlap">
+        <div class="flap-triangle"></div>
+      </div>
+      <!-- Cuerpo del sobre -->
+      <div class="envelope-body">
+        <div class="envelope-seal">💌</div>
+      </div>
+      <!-- La tarjeta sale del sobre -->
+      <div class="card-from-envelope" id="cardFromEnvelope">
+        <span>🐧</span>
+      </div>
+    </div>
+    <!-- Skip -->
+    <button class="skip-btn" id="skipBtn">Saltar →</button>
+  </div>
+
+
+  <!-- ===================================================
+       SECCIÓN 2: TARJETA PRINCIPAL
+  ==================================================== -->
+  <section class="card-section" id="cardSection">
+    <div class="card-container" id="mainCard">
+
+      <!-- Imagen decorativa superior de la tarjeta -->
+      <!--
+        Coloca aquí la imagen del encabezado decorativo de la tarjeta
+        Ruta: /assets/header.png
+        Tamaño recomendado: 800x250 PNG o JPG
+      -->
+      <div class="card-header-img">
+        <img
+          src="/assets/header.png"
+          alt="Decoración de cumpleaños"
+          class="header-img"
+          onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='flex'"
+        />
+        <!-- Fallback visual si no hay imagen -->
+        <div class="header-fallback" id="headerFallback">
+          <span>🐧</span><span>🎂</span><span>⭐</span><span>🎉</span><span>💫</span>
+        </div>
+      </div>
+
+      <!-- Contenido de la tarjeta -->
+      <div class="card-body">
+        <h2 class="card-title">Para ti, en tu día especial</h2>
+
+        <!-- Mensaje con efecto typewriter -->
+        <div class="typewriter-container">
+          <p class="typewriter-text" id="typewriterText"></p>
+          <span class="cursor-blink">|</span>
+        </div>
+
+        <!-- Mini personaje en la tarjeta -->
+        <div class="card-character" id="cardCharacter">
+          <svg viewBox="0 0 80 88" xmlns="http://www.w3.org/2000/svg" width="80">
+            <ellipse cx="40" cy="58" rx="22" ry="26" fill="#1a1a1a"/>
+            <ellipse cx="40" cy="64" rx="13" ry="18" fill="#f0f0f0"/>
+            <circle cx="40" cy="30" r="19" fill="#1a1a1a"/>
+            <ellipse cx="40" cy="34" rx="12" ry="11" fill="#f0f0f0"/>
+            <ellipse cx="34" cy="30" rx="5" ry="6" fill="#fff"/><circle cx="34" cy="30" r="3.5" fill="#111"/><circle cx="36" cy="28" r="1.2" fill="#fff"/>
+            <ellipse cx="46" cy="30" rx="5" ry="6" fill="#fff"/><circle cx="46" cy="30" r="3.5" fill="#111"/><circle cx="48" cy="28" r="1.2" fill="#fff"/>
+            <polygon points="40,37 35,42 45,42" fill="#FFD600"/>
+            <path d="M30,24 Q34,21 38,24" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M42,24 Q46,21 50,24" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="19" cy="58" rx="7" ry="12" fill="#111" transform="rotate(-15 19 58)"/>
+            <ellipse cx="61" cy="58" rx="7" ry="12" fill="#111" transform="rotate(15 61 58)"/>
+            <ellipse cx="33" cy="82" rx="8" ry="4" fill="#FFD600"/>
+            <ellipse cx="47" cy="82" rx="8" ry="4" fill="#FFD600"/>
+            <text x="34" y="66" font-size="8" fill="#FFD600">★</text>
+          </svg>
+        </div>
+
+        <!-- Decoraciones flotantes de la tarjeta -->
+        <div class="card-doodles" aria-hidden="true">
+          <span class="doodle d1">⭐</span>
+          <span class="doodle d2">✨</span>
+          <span class="doodle d3">💫</span>
+          <span class="doodle d4">🌟</span>
+          <span class="doodle d5">⭐</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       SECCIÓN 3: CARTA / MENSAJE
+  ==================================================== -->
+  <section class="letter-section" id="letterSection">
+    <div class="letter-wrapper">
+      <!-- Efecto papel rasgado top -->
+      <div class="paper-tear top"></div>
+
+      <article class="letter-paper" id="letterPaper">
+
+        <!-- Cabecera de la carta -->
+        <div class="letter-header">
+          <span class="letter-date">🗓️ Un día muy especial</span>
+          <h2 class="letter-greeting">Querida/o persona especial,</h2>
+        </div>
+
+        <!-- Mensaje principal (personalizable) -->
+        <div class="letter-body" id="letterBody">
+          <p>
+            Hoy el universo se llenó de color el día que llegaste al mundo. Cada momento contigo
+            es una aventura, cada risa es una melodía, y cada segundo a tu lado vale más que
+            todos los tesoros del océano. 🐧💙
+          </p>
+          <p>
+            Eres esa persona que hace que todo parezca más brillante, más divertido y más lleno
+            de magia. Gracias por existir, por ser exactamente como eres, travieso/a, genuino/a
+            y completamente increíble.
+          </p>
+          <p>
+            Espero que este año que comienza esté lleno de todos tus sueños hechos realidad, de
+            sorpresas que te roben el aliento y de momentos que quieras guardar para siempre en
+            tu corazón. Mereces todas las estrellas del cielo y más. ✨
+          </p>
+          <p>
+            Con todo el cariño del mundo, recuerda: eres absolutamente imparable. 🎂🎉
+          </p>
+        </div>
+
+        <!-- Imagen de recuerdo / foto -->
+        <!--
+          Coloca aquí una foto o imagen de recuerdo especial
+          Ruta: /assets/memory.jpg
+          Tamaño recomendado: 600x400 JPG
+        -->
+        <div class="memory-image-wrapper">
+          <figure class="memory-figure" id="memoryFigure">
+            <img
+              src="/assets/memory.jpg"
+              alt="Un recuerdo especial"
+              class="memory-img"
+              onerror="this.parentElement.style.display='none'; document.getElementById('memoryFallback').style.display='flex'"
+            />
+            <figcaption>Un recuerdo que atesoro 💙</figcaption>
+          </figure>
+          <!-- Fallback si no hay imagen -->
+          <div class="memory-fallback" id="memoryFallback" style="display:none">
+            <span>📷</span>
+            <p>Coloca aquí tu foto especial<br/><small>(/assets/memory.jpg)</small></p>
+          </div>
+        </div>
+
+        <!-- Firma -->
+        <div class="letter-footer">
+          <p class="letter-sign">Con todo el amor del mundo,</p>
+          <p class="letter-name">Tu persona favorita 🐧</p>
+        </div>
+
+      </article>
+
+      <!-- Efecto papel rasgado bottom -->
+      <div class="paper-tear bottom"></div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       SECCIÓN 4: GALERÍA DE FOTOS
+  ==================================================== -->
+  <section class="gallery-section" id="gallerySection">
+    <div class="gallery-header">
+      <h2 class="gallery-title">Momentos que nos definen</h2>
+      <p class="gallery-subtitle">Cada foto, una historia. Cada historia, nuestro mundo.</p>
+    </div>
+
+    <!--
+      GALERÍA DE IMÁGENES — INSTRUCCIONES:
+      Reemplaza las rutas src con tu imágenes reales.
+      Rutas esperadas:
+        /assets/gallery1.jpg  → Foto 1
+        /assets/gallery2.jpg  → Foto 2
+        /assets/gallery3.jpg  → Foto 3
+        /assets/gallery4.jpg  → Foto 4
+        /assets/gallery5.jpg  → Foto 5
+      Tamaño recomendado: 600x400 JPG / WebP
+    -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="gallery-item" data-index="0">
+        <!-- Coloca aquí la galería foto 1 → /assets/gallery1.jpg -->
+        <img src="/assets/gallery1.jpg" alt="Recuerdo 1" onerror="this.parentElement.classList.add('no-img')" loading="lazy"/>
+        <div class="gallery-overlay"><span>💙 Recuerdo 1</span></div>
+        <div class="gallery-placeholder" aria-hidden="true">
+          <span>📸</span><p>gallery1.jpg</p>
+        </div>
+      </div>
+
+      <div class="gallery-item large" data-index="1">
+        <!-- Coloca aquí la galería foto 2 → /assets/gallery2.jpg -->
+        <img src="/assets/gallery2.jpg" alt="Recuerdo 2" onerror="this.parentElement.classList.add('no-img')" loading="lazy"/>
+        <div class="gallery-overlay"><span>✨ Recuerdo 2</span></div>
+        <div class="gallery-placeholder" aria-hidden="true">
+          <span>📸</span><p>gallery2.jpg</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-index="2">
+        <!-- Coloca aquí la galería foto 3 → /assets/gallery3.jpg -->
+        <img src="/assets/gallery3.jpg" alt="Recuerdo 3" onerror="this.parentElement.classList.add('no-img')" loading="lazy"/>
+        <div class="gallery-overlay"><span>🌟 Recuerdo 3</span></div>
+        <div class="gallery-placeholder" aria-hidden="true">
+          <span>📸</span><p>gallery3.jpg</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-index="3">
+        <!-- Coloca aquí la galería foto 4 → /assets/gallery4.jpg -->
+        <img src="/assets/gallery4.jpg" alt="Recuerdo 4" onerror="this.parentElement.classList.add('no-img')" loading="lazy"/>
+        <div class="gallery-overlay"><span>🎉 Recuerdo 4</span></div>
+        <div class="gallery-placeholder" aria-hidden="true">
+          <span>📸</span><p>gallery4.jpg</p>
+        </div>
+      </div>
+
+      <div class="gallery-item large" data-index="4">
+        <!-- Coloca aquí la galería foto 5 → /assets/gallery5.jpg -->
+        <img src="/assets/gallery5.jpg" alt="Recuerdo 5" onerror="this.parentElement.classList.add('no-img')" loading="lazy"/>
+        <div class="gallery-overlay"><span>💫 Recuerdo 5</span></div>
+        <div class="gallery-placeholder" aria-hidden="true">
+          <span>📸</span><p>gallery5.jpg</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       SECCIÓN 5: CIERRE / FINAL
+  ==================================================== -->
+  <section class="finale-section" id="finaleSection">
+
+    <!-- Personaje celebrando (copia pequeña) -->
+    <div class="finale-character" id="finaleCharacter">
+      <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" class="finale-penguin">
+        <ellipse cx="100" cy="140" rx="55" ry="65" fill="#1a1a1a"/>
+        <ellipse cx="100" cy="150" rx="32" ry="45" fill="#f0f0f0"/>
+        <circle cx="100" cy="75" r="48" fill="#1a1a1a"/>
+        <ellipse cx="100" cy="82" rx="30" ry="28" fill="#f0f0f0"/>
+        <ellipse cx="86" cy="76" rx="12" ry="14" fill="#fff"/>
+        <circle cx="86" cy="76" r="8" fill="#111"/>
+        <circle cx="90" cy="72" r="3" fill="#fff"/>
+        <ellipse cx="114" cy="76" rx="12" ry="14" fill="#fff"/>
+        <circle cx="114" cy="76" r="8" fill="#111"/>
+        <circle cx="118" cy="72" r="3" fill="#fff"/>
+        <path d="M74 62 Q86 55 98 62" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M102 62 Q114 55 126 62" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Sonrisa celebrando -->
+        <path d="M85 95 Q100 110 115 95" stroke="#FFD600" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <polygon points="100,90 90,100 110,100" fill="#FFD600"/>
+        <circle cx="76" cy="88" r="7" fill="#ff6b8a" opacity="0.5"/>
+        <circle cx="124" cy="88" r="7" fill="#ff6b8a" opacity="0.5"/>
+        <!-- Aletas arriba (celebrando) -->
+        <ellipse cx="40" cy="105" rx="18" ry="30" fill="#111" transform="rotate(-40 40 105)"/>
+        <ellipse cx="160" cy="105" rx="18" ry="30" fill="#111" transform="rotate(40 160 105)"/>
+        <ellipse cx="82" cy="202" rx="20" ry="10" fill="#FFD600"/>
+        <ellipse cx="118" cy="202" rx="20" ry="10" fill="#FFD600"/>
+        <path d="M78 30 Q85 0 100 20 Q115 0 122 30" fill="#1a1a1a"/>
+        <path d="M85 25 Q90 5 100 18 Q110 5 115 25" fill="#FF003C"/>
+        <text x="92" y="158" font-size="18" fill="#FFD600">★</text>
+        <!-- Gorrito de cumpleaños -->
+        <polygon points="100,5 80,38 120,38" fill="#FF003C"/>
+        <circle cx="100" cy="5" r="4" fill="#FFD600"/>
+        <line x1="90" y1="38" x2="85" y2="50" stroke="#FFD600" stroke-width="2"/>
+        <line x1="100" y1="38" x2="100" y2="52" stroke="#FFD600" stroke-width="2"/>
+        <line x1="110" y1="38" x2="115" y2="50" stroke="#FFD600" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="finale-text">
+      <h2 class="finale-title">¡Que sea el mejor año de tu vida! 🎂</h2>
+      <p class="finale-sub">Siempre eres la estrella más brillante de la noche. ✨</p>
+
+      <!-- Botón de confetti manual -->
+      <button class="btn-confetti" id="btnConfetti">
+        🎉 ¡Celebrar de nuevo!
+      </button>
+    </div>
+
+    <!-- Estrellas decorativas -->
+    <div class="finale-stars" aria-hidden="true">
+      <span>⭐</span><span>✨</span><span>💫</span><span>🌟</span>
+      <span>⭐</span><span>✨</span><span>💫</span><span>🌟</span>
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       FOOTER
+  ==================================================== -->
+  <footer class="site-footer">
+    <p>Hecho con 💙 y mucho 🐧 para alguien muy especial.</p>
+  </footer>
+
+
+  <!-- ===== SCRIPT PRINCIPAL ===== -->
+  <script src="script.js"></script>
+
+</body>
+</html>
