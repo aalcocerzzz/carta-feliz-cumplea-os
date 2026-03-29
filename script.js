@@ -463,7 +463,7 @@ function characterCelebrate() {
   // ── Typewriter en la tarjeta ──
   const typewriterText = document.getElementById('typewriterText');
   if (typewriterText) {
-    const message = 'Que cada momento de este nuevo año que comienzas esté lleno de risas, aventuras y de toda la magia que mereces. Hoy el mundo brilla un poco más porque existes tú. ✨🐧';
+    const message = 'Hola mi amor, quisiera decirte que cada momento contigo es hermoso y que este año se genere muchos recuerdos llenos de risas, aventuras y llenarte de toda la magia que mereces. Hoy el mundo brilla un poco más porque existes tú mi niña. ✨🐧';
 
     ScrollTrigger.create({
       trigger: '#mainCard',
@@ -683,25 +683,55 @@ function characterCelebrate() {
    15. AUDIO OPCIONAL
    Descomenta este bloque si agregas /assets/music.mp3
 ============================================================ */
-/*
 (function initAudio() {
-  const music   = document.getElementById('bgMusic');
+  const music    = document.getElementById('bgMusic');
   const musicBtn = document.getElementById('musicBtn');
   if (!music || !musicBtn) return;
 
+  music.volume = 0.45;
   let playing = false;
-  musicBtn.addEventListener('click', () => {
+
+  // ── Función para iniciar música ──
+  function startMusic() {
+    music.play().then(() => {
+      playing = true;
+      musicBtn.textContent = '🔇';
+    }).catch(() => {
+      // Silenciosamente ignorar si aún está bloqueado
+    });
+  }
+
+  // 1. Intentar autoplay inmediato al cargar la página
+  window.addEventListener('load', () => {
+    startMusic();
+  });
+
+  // 2. Si el navegador lo bloqueó, arrancar en la primera interacción del usuario
+  const autoplayFallback = () => {
+    if (!playing) {
+      startMusic();
+    }
+    // Remover listeners una vez que la música inició
+    ['click', 'keydown', 'touchstart', 'mousemove'].forEach(evt =>
+      document.removeEventListener(evt, autoplayFallback)
+    );
+  };
+  ['click', 'keydown', 'touchstart', 'mousemove'].forEach(evt =>
+    document.addEventListener(evt, autoplayFallback, { once: true })
+  );
+
+  // 3. Botón toggle manual (pausa / reanuda)
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     if (playing) {
       music.pause();
       musicBtn.textContent = '🎵';
+      playing = false;
     } else {
-      music.play().catch(() => {});
-      musicBtn.textContent = '🔇';
+      startMusic();
     }
-    playing = !playing;
   });
 })();
-*/
 
 
 /* ============================================================
